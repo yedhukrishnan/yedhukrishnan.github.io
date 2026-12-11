@@ -37,6 +37,7 @@
       {% if site.linkedin_username %}<a href="https://www.linkedin.com/in/{{ site.linkedin_username }}/">linkedin</a>{% endif %}
       <a href="mailto:{{ site.author.email }}">email</a>
       <a href="/feed.xml">rss</a>
+      <button type="button" class="prompt-open" data-prompt>prompt</button>
     </span>
   </footer>
 
@@ -44,6 +45,8 @@
     <span><b>j k ↑ ↓</b> Navigate</span>
     <span><b>Enter</b> Open</span>
     <span><b>Esc</b> Home</span>
+    <span><b>:</b> Command</span>
+    <span><b>/</b> Search</span>
   </div>
 
   <script>
@@ -103,6 +106,8 @@
       }
     })();
   </script>
+
+  <script src="/assets/js/prompt.js" defer></script>
 
   {% if site.goatcounter and jekyll.environment == "production" %}
   <script data-goatcounter="https://{{ site.goatcounter }}.goatcounter.com/count"

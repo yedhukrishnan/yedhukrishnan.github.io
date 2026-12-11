@@ -124,6 +124,7 @@ Only books with a "date read" are counted in Year in Books.
 
 ## Other features
 
+- **Command prompt:** press `:` (or use "prompt" in the footer) for commands like `ls posts`, `open projects` and `cat <post>`, or `/` to search. Type `help` for the list. It's `assets/js/prompt.js`, reading the index Jekyll builds from `search.json`.
 - **Comments:** [giscus](https://giscus.app), backed by GitHub Discussions. Set up giscus for your repo and copy its values into `giscus:` in `_config.yml`. Comments are on for posts by default; set `comments: false` in a post's front matter to turn them off.
 - **Analytics:** [GoatCounter](https://www.goatcounter.com). Set `goatcounter:` to your site code, or remove the line to turn it off. It only loads in production builds.
 - **Share links and RSS:** share links are added to each post (`_includes/share.html`). The feed is at `/feed.xml` (from `jekyll-feed`) and linked in the footer.

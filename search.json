@@ -1,0 +1,32 @@
+---
+layout: null
+sitemap: false
+---
+{
+  "author": {{ site.author.name | jsonify }},
+  "about": {{ site.description | normalize_whitespace | jsonify }},
+  "links": {
+    "github": {{ site.github_username | prepend: "https://github.com/" | jsonify }},
+    {% if site.linkedin_username %}"linkedin": {{ site.linkedin_username | prepend: "https://www.linkedin.com/in/" | jsonify }},{% endif %}
+    "x": {{ site.twitter.username | prepend: "https://x.com/" | jsonify }}
+  },
+  "posts": [
+    {% for post in site.posts %}{
+      "title": {{ post.title | jsonify }},
+      "url": {{ post.url | jsonify }},
+      "date": {{ post.date | date: "%Y-%m-%d" | jsonify }},
+      "tags": {{ post.categories | concat: post.tags | jsonify }},
+      "text": {{ post.content | strip_html | normalize_whitespace | jsonify }}
+    }{% unless forloop.last %},{% endunless %}
+    {% endfor %}
+  ],
+  "projects": [
+    {% for group in site.data.projects %}{% assign last_group = forloop.last %}{% for p in group.items %}{
+      "name": {{ p.name | jsonify }},
+      "url": {% if p.page_url %}{{ p.page_url | jsonify }}{% elsif p.page %}{{ p.name | prepend: "/" | append: "/" | jsonify }}{% else %}{{ p.url | jsonify }}{% endif %},
+      "lang": {{ p.lang | jsonify }},
+      "desc": {{ p.desc | jsonify }}
+    }{% unless forloop.last and last_group %},{% endunless %}
+    {% endfor %}{% endfor %}
+  ]
+}

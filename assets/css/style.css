@@ -563,6 +563,71 @@ pre.term { color: var(--muted); }
   font-weight: 400;
 }
 
+/* ------------------------- command prompt ------------------------- */
+
+.prompt {
+  position: fixed;
+  z-index: 10;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  max-width: 52rem;
+  margin: 0 auto;
+  background: var(--code-bg);
+  border: 1px solid var(--bar);
+  border-bottom: 0;
+  font-size: 0.84rem;
+}
+.prompt[hidden] { display: none; }
+
+.pr-out {
+  position: relative;
+  max-height: min(24rem, 55vh);
+  overflow-y: auto;
+  padding: 0.7rem 1rem 0.3rem;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  outline: none;
+}
+.pr-echo { color: var(--bright); margin-top: 0.4rem; }
+.pr-ps { color: var(--green); }
+.pr-cmd { color: var(--amber); white-space: pre; }
+.pr-num { color: var(--muted); white-space: pre; }
+.pr-note { color: var(--muted); white-space: pre-wrap; }
+.pr-detail { color: var(--muted); padding-left: 3ch; font-size: 0.8rem; }
+.pr-detail mark { background: none; color: var(--amber); }
+.pr-error { color: #f7768e; }
+.pr-pre { white-space: pre; }
+
+.pr-form {
+  display: flex;
+  align-items: center;
+  gap: 1ch;
+  padding: 0.4rem 1rem 0.5rem;
+  border-top: 1px solid var(--border);
+}
+.pr-input {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: none;
+  color: var(--bright);
+  font: inherit;
+  caret-color: var(--amber);
+}
+.pr-close, .prompt-open {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  cursor: pointer;
+}
+.pr-close:hover, .prompt-open:hover { color: var(--link); }
+.prompt-open { margin-left: 0.9rem; }
+
 /* ---------------------------- responsive --------------------------- */
 
 @media (hover: hover) {
@@ -572,6 +637,7 @@ pre.term { color: var(--muted); }
 @media (max-width: 700px) {
   .cols { grid-template-columns: 1fr; }
   .keybar { display: none; }
+  .pr-input { font-size: 16px; } /* smaller makes iOS zoom in on focus */
   body { padding-bottom: 2rem; }
   .post-index td.val { display: none; }
   .gh-cols { grid-template-columns: 1fr; gap: 0; }
