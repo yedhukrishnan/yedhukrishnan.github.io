@@ -167,6 +167,10 @@ tr.post-row.sel td.val { color: var(--bar-fg); }
 
 .reading-author { display: block; color: var(--muted); font-size: 0.8rem; }
 
+.reading-progress { display: block; font-size: 0.8rem; white-space: nowrap; }
+.reading-progress .gh-bar { padding-left: 0 !important; }
+.reading-pct { color: var(--green); }
+
 .reading-more {
   margin: 0;
   padding-top: 0.6rem;
@@ -248,6 +252,8 @@ tr.post-row.sel .proj-desc { color: var(--bar-fg); }
 .gh-bar { color: var(--bar); padding-left: 0.6rem !important; letter-spacing: -0.05em; }
 
 .gh-panel .reading-more { margin-top: 1rem; }
+
+.rd-panel .gh-stats + .gh-head { margin-top: 1.4rem; }
 
 .fork-note {
   margin: 2rem 0 0;

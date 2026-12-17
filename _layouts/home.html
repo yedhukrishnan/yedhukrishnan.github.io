@@ -30,22 +30,6 @@ layout: default
       </div>
     </aside>
 
-    {% assign reading = site.data.currently_reading %}
-    {% if reading and reading.size > 0 %}
-    <aside class="panel">
-      <h2 class="paneltitle">CURRENTLY READING</h2>
-      <ul class="reading">
-        {% for book in reading %}
-        <li>
-          <a href="{{ book.url }}">{{ book.title }}</a>
-          {% if book.author != "" %}<span class="reading-author">{{ book.author }}</span>{% endif %}
-        </li>
-        {% endfor %}
-      </ul>
-      <p class="reading-more">
-        <a href="https://www.goodreads.com/user/show/{{ site.goodreads.user_id }}">on goodreads →</a>
-      </p>
-    </aside>
-    {% endif %}
+    {% include currently_reading.html %}
   </div>
 </div>

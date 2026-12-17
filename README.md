@@ -57,7 +57,7 @@ The generated files are listed in `.gitignore`, so they're never committed.
 
 | Panel | Where | Script → data file | Include | Needs |
 |---|---|---|---|---|
-| Currently reading | Home | `fetch_goodreads.rb` → `currently_reading.json` | `_layouts/home.html` | Goodreads user id |
+| Currently reading | Home, and in About's Reading panel | `fetch_goodreads.rb` → `currently_reading.json` | `currently_reading.html`, `currently_reading_list.html` | Goodreads user id |
 | Contributions | About | `fetch_github.rb` → `github.json` | `github_stats.html` | GitHub username, token |
 | Toolbox | About | `fetch_wakatime.rb` → `wakatime.json` | `wakatime.html` | WakaTime share links |
 | Writing | About | none, built from your posts | `writing_stats.html` | nothing |
@@ -114,6 +114,8 @@ Goodreads retired its shelf RSS feeds in October 2026 and has no public API, so 
 These are regular web pages, not official feeds, so a Goodreads redesign can break them. If that happens, the panels hide and the build shows a "Goodreads" warning.
 
 Only books with a "date read" are counted in Year in Books.
+
+Reading progress isn't available from either page, so it's set by hand in `_data/reading_progress.yml`, as `<book id>: <percent>`. The book id is the number in the book's Goodreads URL. Books not listed there show no progress bar.
 
 ## Hand-edited sections
 

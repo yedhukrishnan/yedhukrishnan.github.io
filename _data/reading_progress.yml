@@ -1,0 +1,14 @@
+# Reading progress for the "Currently reading" panel (home and About).
+#
+# Goodreads doesn't publish progress anywhere public, so set it here by hand:
+#   <book id>: <percent read, 0-100>
+# The book id is the number in the book's Goodreads URL:
+#   goodreads.com/book/show/<book id>-title
+# Books not listed here show no progress bar. Entries for books no longer on
+# the shelf are ignored, so there's no need to clean them up.
+
+#
+# Example:
+#   229268652: 40   # simplicity (Dave Thomas)
+
+{}

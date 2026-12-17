@@ -1,0 +1,27 @@
+{% comment %}
+  The "currently reading" book list, with progress from
+  _data/reading_progress.yml (hand-edited, since Goodreads doesn't publish
+  progress anywhere public). Used by the home page panel and the About page's
+  Reading panel. Expects `reading` to be site.data.currently_reading.
+  Param: class  extra classes for the list (optional)
+{% endcomment %}
+<ul class="reading{% if include.class %} {{ include.class }}{% endif %}">
+  {% for book in reading %}
+  {% assign book_id = book.url | split: "/" | last | split: "-" | first %}
+  {% assign percent = nil %}
+  {% for p in site.data.reading_progress %}
+    {% assign key = p[0] | append: "" %}
+    {% if key == book_id %}{% assign percent = p[1] %}{% endif %}
+  {% endfor %}
+  <li>
+    <a href="{{ book.url }}">{{ book.title }}</a>
+    {% if book.author != "" %}<span class="reading-author">{{ book.author }}</span>{% endif %}
+    {% if percent != nil %}
+      {% assign percent = percent | at_least: 0 | at_most: 100 | round %}
+      {% assign filled = percent | divided_by: 10.0 | round %}
+      {% if percent > 0 and filled == 0 %}{% assign filled = 1 %}{% endif %}
+      <span class="reading-progress" title="{{ percent }}% read"><span class="gh-bar">{% for i in (1..10) %}{% if i <= filled %}█{% else %}░{% endif %}{% endfor %}</span> <span class="reading-pct">{{ percent }}%</span></span>
+    {% endif %}
+  </li>
+  {% endfor %}
+</ul>

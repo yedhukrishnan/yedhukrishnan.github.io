@@ -1,0 +1,15 @@
+{% comment %}
+  Home page "Currently reading" panel: the Goodreads currently-reading shelf
+  from _scripts/fetch_goodreads.rb. The About page shows the same list inside
+  the Reading panel (reading_stats.html).
+{% endcomment %}
+{% assign reading = site.data.currently_reading %}
+{% if reading and reading.size > 0 %}
+<aside class="panel">
+  <h2 class="paneltitle">CURRENTLY READING</h2>
+  {% include currently_reading_list.html %}
+  <p class="reading-more">
+    <a href="https://www.goodreads.com/user/show/{{ site.goodreads.user_id }}">on goodreads →</a>
+  </p>
+</aside>
+{% endif %}

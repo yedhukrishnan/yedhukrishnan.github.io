@@ -1,6 +1,6 @@
 {% comment %}
   Reading: books per year from Goodreads' Year in Books pages, plus this
-  year's numbers and recent finishes. Data comes from _scripts/fetch_goodreads.rb.
+  year's numbers, the current shelf and recent finishes. Data comes from _scripts/fetch_goodreads.rb.
 {% endcomment %}
 {% assign rd = site.data.reading %}
 {% if rd and rd.years %}
@@ -24,9 +24,7 @@
         </tr>
         {% endfor %}
       </table>
-    </div>
 
-    <div>
       <h3 class="gh-head">── totals ──</h3>
       <table class="gh-stats">
         <tr><td>this year</td><td class="val">{{ rd.books }} books</td></tr>
@@ -34,6 +32,14 @@
         <tr><td>since {{ rd.since }}</td><td class="val">{{ rd.total_books }} books</td></tr>
         <tr><td>best year</td><td class="val">{{ rd.best.year }} ({{ rd.best.books }})</td></tr>
       </table>
+    </div>
+
+    <div>
+      {% assign reading = site.data.currently_reading %}
+      {% if reading and reading.size > 0 %}
+      <h3 class="gh-head">── currently reading ──</h3>
+      {% include currently_reading_list.html class="rd-recent" %}
+      {% endif %}
 
       {% if rd.recent.size > 0 %}
       <h3 class="gh-head">── recently finished ──</h3>
